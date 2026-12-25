@@ -64,9 +64,15 @@ const SoundFX = (() => {
 // Reproductor de música de fondo aleatoria
 // COLOCA AQUÍ TUS CANCIONES dentro de la carpeta /audio/
 const PLAYLIST = [
-  // './audio/cancion1.mp3',
-  // './audio/cancion2.mp3',
-  // './audio/cancion3.mp3'
+  // './audio/0136_Haganos_ser_sus_estrellas.mp3',
+  // './audio/0182_Aquel_que_cambia_al_mundo.mp3',
+  // './audio/0221_El_cielo_esta_en_mi.mp3',
+  // './audio/0238_Oh_Madre_llena_de_amor.mp3',
+  // './audio/0381_Madre_mia_oro_a_usted.mp3',
+  // './audio/Como-dio-tanto-amor-a-este-gran-pecador.mp3',
+  // './audio/El-Verbo-fue-hecho-carne.mp3',
+  // './audio/En-el-corazon-del-Padre.mp3',
+  // './audio/Oh-Padre-lo-extraño-con-el-corazon.mp3'
 ];
 
 const MusicPlayer = (() => {
