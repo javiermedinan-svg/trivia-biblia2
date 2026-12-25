@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#d97706" />
+  <title>¿Cuánto Sabes de la Biblia?</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Barra superior fija de audio -->
+    <div class="top-controls">
+      <button id="btn-back-global" class="mini-btn hidden" title="Volver">⬅</button>
+      <div class="audio-controls">
+        <button id="btn-toggle-sfx" class="mini-btn" title="Efectos de sonido">🔊</button>
+        <button id="btn-toggle-music" class="mini-btn" title="Música de fondo">🎵</button>
+      </div>
+    </div>
+
+    <!-- PANTALLA 1: MENÚ PRINCIPAL -->
+    <section id="screen-menu" class="screen active">
+      <div class="wood-banner">
+        <span class="screw tl"></span><span class="screw tr"></span>
+        <h1>¿Cuánto Sabes de la Biblia?</h1>
+        <span class="screw bl"></span><span class="screw br"></span>
+      </div>
+
+      <div class="chalkboard menu-board">
+        <p class="chalk-subtitle">¡Elige un juego para comenzar!</p>
+        <div class="timer-config">
+          <label for="select-timer">⏱ Tiempo por pregunta (Trivia):</label>
+          <select id="select-timer">
+            <option value="15">15 seg</option>
+            <option value="30" selected>30 seg</option>
+            <option value="45">45 seg</option>
+            <option value="60">60 seg</option>
+            <option value="90">90 seg</option>
+          </select>
+        </div>
+        <div class="chalk-eraser"></div>
+        <div class="chalk-sticks"></div>
+      </div>
+
+      <div class="plank-list">
+        <button class="plank-btn" data-goto="screen-levels">
+          <span class="rivet tl"></span><span class="rivet tr"></span>
+          📖 1. Trivia de la Biblia (RV 1960)
+          <span class="rivet bl"></span><span class="rivet br"></span>
+        </button>
+
+        <button class="plank-btn" data-wheel="amorPaz">
+          <span class="rivet tl"></span><span class="rivet tr"></span>
+          💖 2. Palabras de Amor y Paz (9)
+          <span class="rivet bl"></span><span class="rivet br"></span>
+        </button>
+
+        <button class="plank-btn" data-wheel="leccionMadre">
+          <span class="rivet tl"></span><span class="rivet tr"></span>
+          🌟 3. Lección de la Madre (13)
+          <span class="rivet bl"></span><span class="rivet br"></span>
+        </button>
+
+        <button class="plank-btn" data-wheel="mandamientos">
+          <span class="rivet tl"></span><span class="rivet tr"></span>
+          📜 4. Los Diez Mandamientos (10)
+          <span class="rivet bl"></span><span class="rivet br"></span>
+        </button>
+
+        <button class="plank-btn secondary-plank" data-goto="screen-history">
+          <span class="rivet tl"></span><span class="rivet tr"></span>
+          🏆 Historial de Puntajes y Banco
+          <span class="rivet bl"></span><span class="rivet br"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: SELECTOR DE NIVEL TRIVIA -->
+    <section id="screen-levels" class="screen">
+      <div class="wood-banner">
+        <span class="screw tl"></span><span class="screw tr"></span>
+        <h2>Elige la Dificultad</h2>
+        <span class="screw bl"></span><span class="screw br"></span>
+      </div>
+
+      <div class="chalkboard">
+        <p class="chalk-text">Las preguntas son aleatorias y no se repiten aunque cierres la app.</p>
+        <p class="chalk-small" id="level-progress-info"></p>
+        <div class="chalk-eraser"></div>
+        <div class="chalk-sticks"></div>
+      </div>
+
+      <div class="plank-list">
+        <button class="plank-btn" data-start-trivia="basico">
+          <span class="rivet tl"></span><span class="rivet tr"></span>
+          🌱 Nivel Básico (<span id="count-basico">0</span>)
+          <span class="rivet bl"></span><span class="rivet br"></span>
+        </button>
+        <button class="plank-btn" data-start-trivia="maestro">
+          <span class="rivet tl"></span><span class="rivet tr"></span>
+          📚 Nivel Maestro - Estructura (<span id="count-maestro">0</span>)
+          <span class="rivet bl"></span><span class="rivet br"></span>
+        </button>
+        <button class="plank-btn" data-start-trivia="profeta">
+          <span class="rivet tl"></span><span class="rivet tr"></span>
+          🔥 Nivel Profeta - Versículos (<span id="count-profeta">0</span>)
+          <span class="rivet bl"></span><span class="rivet br"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: JUEGO TRIVIA -->
+    <section id="screen-trivia" class="screen">
+      <div class="wood-banner">
+        <span class="screw tl"></span><span class="screw tr"></span>
+        <h2 id="trivia-banner-title">Cuanto Sabes de la Biblia</h2>
+        <span class="screw bl"></span><span class="screw br"></span>
+      </div>
+
+      <div class="scoreboard-bar">
+        <div class="score-good">
+          <span class="icon-check">✔</span>
+          <span id="ui-good">0</span>
+        </div>
+        <div class="timer-circle" id="ui-timer">30</div>
+        <div class="score-bad">
+          <span id="ui-bad">0</span>
+          <span class="icon-cross">✖</span>
+        </div>
+      </div>
+
+      <div class="sub-score-strip">
+        <span>Omitidas: <strong id="ui-skip">0</strong></span>
+        <span>Puntaje Neto: <strong id="ui-net-score">0</strong></span>
+      </div>
+
+      <div class="chalkboard trivia-board">
+        <div id="trivia-category" class="trivia-tag"></div>
+        <p id="trivia-question" class="chalk-question">Cargando pregunta...</p>
+        <p id="trivia-feedback" class="chalk-feedback hidden"></p>
+        <div class="chalk-eraser"></div>
+        <div class="chalk-sticks"></div>
+      </div>
+
+      <div id="trivia-options" class="plank-list"></div>
+
+      <div class="trivia-actions">
+        <button id="btn-skip-question" class="action-pill skip-pill">⏭ Omitir</button>
+        <button id="btn-next-question" class="action-pill next-pill hidden">➡ Siguiente</button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 4: JUEGOS DE RULETA + MICRÓFONO -->
+    <section id="screen-wheel" class="screen">
+      <div class="wood-banner">
+        <span class="screw tl"></span><span class="screw tr"></span>
+        <h2 id="wheel-title">Ruleta</h2>
+        <span class="screw bl"></span><span class="screw br"></span>
+      </div>
+
+      <div class="wheel-container">
+        <div class="wheel-pointer">▼</div>
+        <canvas id="wheel-canvas" width="300" height="300"></canvas>
+      </div>
+
+      <button id="btn-spin-wheel" class="action-pill spin-pill">🎡 ¡Girar Ruleta!</button>
+
+      <div id="wheel-challenge-box" class="chalkboard wheel-board hidden">
+        <p id="wheel-question-text" class="chalk-question"></p>
+
+        <div class="mic-controls">
+          <button id="btn-mic" class="action-pill mic-pill">🎤 Responder con Micrófono</button>
+          <p id="mic-status" class="chalk-small"></p>
+        </div>
+
+        <div class="manual-fallback">
+          <input type="text" id="manual-speech-input" placeholder="O escribe tu respuesta si estás sin internet..." />
+          <button id="btn-check-manual" class="mini-check-btn">Evaluar</button>
+        </div>
+
+        <div id="wheel-result-box" class="hidden">
+          <p class="chalk-small">Tu respuesta: <span id="spoken-text"></span></p>
+          <p class="chalk-small">Correcta: <span id="expected-text"></span></p>
+          <p id="wheel-points-earned" class="points-badge"></p>
+        </div>
+
+        <div class="chalk-eraser"></div>
+        <div class="chalk-sticks"></div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 5: HISTORIAL E IMPORTADOR -->
+    <section id="screen-history" class="screen">
+      <div class="wood-banner">
+        <span class="screw tl"></span><span class="screw tr"></span>
+        <h2>Historial y Estadísticas</h2>
+        <span class="screw bl"></span><span class="screw br"></span>
+      </div>
+
+      <div class="chalkboard history-board">
+        <h3>📖 Trivia Bíblica (Histórico)</h3>
+        <ul class="stats-list">
+          <li>Buenas: <strong id="hist-good">0</strong></li>
+          <li>Malas (cada 2 resta 1 buena): <strong id="hist-bad">0</strong></li>
+          <li>Omitidas (cada 5 resta 1 buena): <strong id="hist-skip">0</strong></li>
+          <li>Puntaje Histórico Total: <strong id="hist-net">0</strong></li>
+        </ul>
+
+        <h3>🎡 Juegos de Ruleta (Histórico)</h3>
+        <ul class="stats-list">
+          <li>Palabras de Amor y Paz: <strong id="hist-amor">0</strong> pts</li>
+          <li>Lección de la Madre: <strong id="hist-leccion">0</strong> pts</li>
+          <li>Diez Mandamientos: <strong id="hist-mandamientos">0</strong> pts</li>
+        </ul>
+
+        <h3>📥 Cargar preguntas extra (.json)</h3>
+        <p class="chalk-small">Importa un archivo JSON con preguntas para sumar hasta 1.500+ por nivel.</p>
+        <input type="file" id="import-json-file" accept=".json" />
+        <p id="import-status" class="chalk-small"></p>
+
+        <div class="history-buttons">
+          <button id="btn-reset-used" class="action-pill skip-pill">🔄 Reiniciar ciclo de preguntas</button>
+          <button id="btn-reset-history" class="action-pill danger-pill">🗑 Borrar Historial</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts de bancos de preguntas (modular) -->
+  <script src="./data/basico.js"></script>
+  <script src="./data/maestro.js"></script>
+  <script src="./data/profeta.js"></script>
+  <script src="./audio.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

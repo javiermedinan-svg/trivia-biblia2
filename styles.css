@@ -1,0 +1,429 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap');
+
+:root {
+  --bg-stripe-1: #fff3b0;
+  --bg-stripe-2: #ffe680;
+  --wood-light: #e5a95c;
+  --wood-dark: #8b5a2b;
+  --plank-top: #f69d2c;
+  --plank-bottom: #d97214;
+  --chalk-bg: #1e1e1e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: 'Fredoka', 'Comic Sans MS', 'Trebuchet MS', sans-serif;
+  min-height: 100vh;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--bg-stripe-1),
+    var(--bg-stripe-1) 18px,
+    var(--bg-stripe-2) 18px,
+    var(--bg-stripe-2) 36px
+  );
+  color: #3a220d;
+  display: flex;
+  justify-content: center;
+  padding: 10px 12px 28px;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 460px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.top-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.audio-controls {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.mini-btn {
+  background: #fff7d6;
+  border: 3px solid var(--wood-dark);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--wood-dark);
+}
+
+.mini-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--wood-dark);
+}
+
+.screen {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Cartel superior de madera */
+.wood-banner {
+  position: relative;
+  background: linear-gradient(180deg, #ffe7a0 0%, #f4c86a 100%);
+  border: 5px solid var(--wood-dark);
+  border-radius: 12px;
+  padding: 10px 20px;
+  text-align: center;
+  box-shadow: 0 5px 0 rgba(90, 50, 15, 0.35);
+}
+
+.wood-banner h1,
+.wood-banner h2 {
+  font-size: 1.45rem;
+  color: #6b3b10;
+  text-shadow: 1px 1px 0 #fff7d6;
+}
+
+.screw {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #8b5a2b;
+  border-radius: 50%;
+}
+.screw.tl { top: 6px; left: 6px; }
+.screw.tr { top: 6px; right: 6px; }
+.screw.bl { bottom: 6px; left: 6px; }
+.screw.br { bottom: 6px; right: 6px; }
+
+/* Barra de marcador estilo imagen */
+.scoreboard-bar {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fff9e6;
+  border: 4px solid var(--wood-dark);
+  border-radius: 40px;
+  padding: 6px 18px;
+  height: 54px;
+  box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+}
+
+.score-good, .score-bad {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.score-good { color: #22a722; }
+.score-bad { color: #e62e2d; }
+
+.icon-check { font-size: 2rem; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.2)); }
+.icon-cross { font-size: 1.9rem; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.2)); }
+
+.timer-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 6px solid #f5b942;
+  box-shadow: 0 0 0 3px var(--wood-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #111;
+}
+
+.timer-circle.danger {
+  color: #e62e2d;
+  border-color: #e62e2d;
+  animation: pulse 0.6s infinite alternate;
+}
+
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.sub-score-strip {
+  display: flex;
+  justify-content: space-around;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 0.9rem;
+  border: 2px solid #d19b47;
+}
+
+/* Pizarra con marco de madera */
+.chalkboard {
+  position: relative;
+  background: radial-gradient(circle at center, #262626 0%, #141414 100%);
+  border: 11px solid #b57c41;
+  outline: 3px solid #6b3b10;
+  border-radius: 6px;
+  padding: 20px 16px 28px;
+  min-height: 155px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.28);
+}
+
+.chalk-question {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  font-weight: 600;
+}
+
+.chalk-subtitle {
+  font-size: 1.15rem;
+  color: #ffe680;
+}
+
+.chalk-small {
+  font-size: 0.9rem;
+  color: #d8f3dc;
+  line-height: 1.35;
+}
+
+.trivia-tag {
+  font-size: 0.75rem;
+  background: #f59e0b;
+  color: #2c1604;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.chalk-feedback {
+  font-size: 0.95rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Borrador y tizas en el marco inferior */
+.chalk-eraser {
+  position: absolute;
+  bottom: -2px;
+  left: 18px;
+  width: 44px;
+  height: 12px;
+  background: linear-gradient(180deg, #e0a96d 50%, #3d2511 50%);
+  border-radius: 2px;
+}
+
+.chalk-sticks {
+  position: absolute;
+  bottom: 0;
+  right: 20px;
+  width: 34px;
+  height: 6px;
+  background: #ffffff;
+  border-radius: 3px;
+  box-shadow: -22px 2px 0 #fef08a;
+}
+
+/* Botones estilo tablón de madera */
+.plank-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.plank-btn {
+  position: relative;
+  background: linear-gradient(180deg, var(--plank-top) 0%, var(--plank-bottom) 100%);
+  border: 3px solid #9a4a07;
+  border-radius: 10px;
+  padding: 14px 26px;
+  color: #1f1103;
+  font-family: inherit;
+  font-size: 1.08rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #8a4105;
+  transition: transform 0.1s;
+}
+
+.plank-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #8a4105;
+}
+
+.plank-btn.secondary-plank {
+  background: linear-gradient(180deg, #7dd3fc 0%, #0284c7 100%);
+  border-color: #075985;
+  color: #ffffff;
+  box-shadow: 0 4px 0 #0c4a6e;
+}
+
+.plank-btn.correct {
+  background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%) !important;
+  border-color: #14532d !important;
+  color: #fff !important;
+}
+
+.plank-btn.wrong {
+  background: linear-gradient(180deg, #f87171 0%, #dc2626 100%) !important;
+  border-color: #7f1d1d !important;
+  color: #fff !important;
+}
+
+.rivet {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: radial-gradient(circle at 30% 30%, #ffffff, #cbd5e1);
+  border: 1px solid #64748b;
+  border-radius: 50%;
+}
+.rivet.tl { top: 6px; left: 8px; }
+.rivet.tr { top: 6px; right: 8px; }
+.rivet.bl { bottom: 6px; left: 8px; }
+.rivet.br { bottom: 6px; right: 8px; }
+
+/* Botones auxiliares */
+.trivia-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.action-pill {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 11px 20px;
+  border-radius: 30px;
+  border: 3px solid #3a220d;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #3a220d;
+}
+
+.skip-pill { background: #fde047; color: #3a220d; }
+.next-pill { background: #4ade80; color: #052e16; }
+.spin-pill { background: #fb7185; color: #fff; align-self: center; font-size: 1.15rem; }
+.mic-pill { background: #38bdf8; color: #082f49; }
+.mic-pill.listening { background: #ef4444; color: #fff; animation: pulse 0.5s infinite alternate; }
+.danger-pill { background: #ef4444; color: #fff; }
+
+.timer-config {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.95rem;
+}
+
+.timer-config select {
+  font-family: inherit;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 8px;
+}
+
+/* Ruleta */
+.wheel-container {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -14px;
+  z-index: 10;
+  font-size: 2rem;
+  color: #dc2626;
+  text-shadow: 0 2px 0 #fff;
+}
+
+#wheel-canvas {
+  border-radius: 50%;
+  border: 6px solid var(--wood-dark);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  background: #fff;
+}
+
+.manual-fallback {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.manual-fallback input {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  font-family: inherit;
+}
+
+.mini-check-btn {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  background: #4ade80;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.points-badge {
+  margin-top: 6px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fde047;
+}
+
+/* Historial */
+.history-board {
+  align-items: flex-start;
+  text-align: left;
+  gap: 8px;
+}
+
+.history-board h3 {
+  color: #fde047;
+  margin-top: 6px;
+}
+
+.stats-list {
+  list-style: none;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+.history-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
